@@ -14,6 +14,7 @@
 I'm interested in AI that stays **efficient, auditable, and reliable** — keeping cost down while every answer remains checkable, and understanding how models behave at their edges. Representative published work:
 
 - **TACET** (Latin: *it is silent*) — *Cost-Amortised Reasoning via Self-Distilling Neuro-Symbolic Cascades: From Knowledge-Graph QA to Regulatory-Compliance Checking.* A three-tier cascade — a sound Datalog engine, a calibrated ComplEx link predictor, and an LLM teacher — with an online distillation loop that mines teacher answers into auditable Horn rules, amortising LLM cost while every symbolic answer ships a replayable proof tree; the same mechanism carries from knowledge-graph QA to streaming GDPR compliance checking. [code](https://github.com/n24q02m/tacet) · [preprint doi:10.5281/zenodo.20621240](https://doi.org/10.5281/zenodo.20621240).
+- **Author Profile:** Nguyen Quang Minh — Independent Researcher (B.S. in Information Technology, Artificial Intelligence, CMC University, Hanoi, 2025) · Research & OSS contact: `quangminh2402.dev@gmail.com` · [ORCID 0009-0004-3909-7644](https://orcid.org/0009-0004-3909-7644) · [Zenodo v11](https://doi.org/10.5281/zenodo.22967233).
 
 ## MCP Servers & Plugins
 
