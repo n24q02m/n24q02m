@@ -46,10 +46,12 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=n24q02m-lab --branch=main
 
-  # Records a core repo's stable release. The core repo's CD (its notify-downstream job)
-  # dispatches this workflow with job=core-update and the release's core, version, tag
-  # and release_url. Each (core, tag) pair opens one tracking issue; a repeat
-  # notification for an already-tracked pair is appended as a comment on that issue.
+  # Records a public OSS core repo's stable release. An allowlisted public OSS core's CD
+  # (its notify-downstream job) dispatches this workflow with job=core-update and the
+  # release's core, version, tag and release_url. Non-allowlisted cores and mismatched
+  # release URLs are rejected before creating any issue. Each (core, tag) pair opens one
+  # tracking issue; a repeat notification for an already-tracked pair is appended as a
+  # comment on that issue.
   core-update:
     if: inputs.job == 'core-update'
     runs-on: ubuntu-latest
@@ -77,6 +79,25 @@ jobs:
           if [ -z "$core" ] || [ -z "$tag" ]; then
             echo "::error::job=core-update requires the core and tag inputs; got core=${core} tag=${tag}" >&2
             exit 1
+          fi
+          case "$core" in
+            n24q02m-hull) expected_repo="n24q02m/hull" ;;
+            fastretrieval) expected_repo="n24q02m/fastretrieval" ;;
+            mnemo) expected_repo="n24q02m/mnemo" ;;
+            *)
+              echo "::error::job=core-update rejected: core=${core} is not in the public OSS allowlist" >&2
+              exit 1
+              ;;
+          esac
+          if [ -n "$RELEASE_URL" ]; then
+            expected_prefix="https://github.com/${expected_repo}/releases/"
+            case "$RELEASE_URL" in
+              "${expected_prefix}"*) ;;
+              *)
+                echo "::error::job=core-update rejected: release_url must match ${expected_prefix}" >&2
+                exit 1
+                ;;
+            esac
           fi
           version="${VERSION:-$tag}"
           received="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
